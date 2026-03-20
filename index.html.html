@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THR Idul Fitri</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* ===== PAGE ===== */
+.page {
+  display: none;
+  min-height: 100vh;
+}
+
+.active {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ===== HALAMAN 1 ===== */
+.page1 {
+  background: linear-gradient(135deg, #1b5e20, #4caf50);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ornamen glow */
+.page1::before {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 50%;
+  top: -100px;
+  left: -100px;
+}
+
+.page1::after {
+  content: "";
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 50%;
+  bottom: -100px;
+  right: -100px;
+}
+
+/* Card */
+.card {
+  background: rgba(255,255,255,0.95);
+  padding: 30px 20px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 380px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+  animation: fadeUp 1s ease;
+}
+
+/* Animasi */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Judul */
+.title-arab {
+  font-size: 42px;
+  color: #2e7d32;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+h2 {
+  margin: 5px 0;
+  color: #333;
+}
+
+.subtitle {
+  background: #2e7d32;
+  color: white;
+  padding: 6px 14px;
+  border-radius: 8px;
+  display: inline-block;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+.desc {
+  margin-top: 15px;
+  font-size: 14px;
+  color: #444;
+  line-height: 1.6;
+}
+
+/* Tombol */
+.btn-claim {
+  margin-top: 25px;
+  padding: 14px;
+  border-radius: 12px;
+  background: linear-gradient(45deg, #ff9800, #ffc107);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(255,152,0,0.5);
+  transition: 0.3s;
+  animation: pulse 1.5s infinite;
+}
+
+/* Efek tombol */
+.btn-claim:hover {
+  transform: scale(1.05);
+}
+
+/* Animasi pulse */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* ===== HALAMAN 2 ===== */
+.page2 {
+  background: #f4f1ed;
+  flex-direction: column;
+  text-align: center;
+}
+
+.welcome {
+  color: #c54b2c;
+  font-size: 16px;
+}
+
+.brand {
+  color: #1d4f6f;
+  font-size: 32px;
+}
+
+.box-success {
+  background: #ffc107;
+  width: 110px;
+  height: 110px;
+  margin: 20px auto;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-size: 28px;
+}
+
+.amount {
+  color: #c54b2c;
+  font-size: 26px;
+}
+
+.btn-enjoy {
+  margin-top: 20px;
+  padding: 12px 20px;
+  background: #1d4f6f;
+  color: white;
+  border: none;
+  border-radius: 10px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .title-arab {
+    font-size: 34px;
+  }
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- ===== HALAMAN 1 ===== -->
+<div id="page1" class="page page1 active">
+
+  <div class="card">
+    <h1 class="title-arab">Idul Fitri</h1>
+    <h2>Selamat Hari Raya</h2>
+
+    <div class="subtitle">1447 H</div>
+
+    <p class="desc">
+      Semoga hari yang fitri ini membawa kedamaian,
+      kebahagiaan, dan keberkahan untuk kita semua.
+      Mohon maaf lahir dan batin.
+    </p>
+
+    <div class="btn-claim" onclick="goToPage2()">
+      🎁 KLAIM THR
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== HALAMAN 2 ===== -->
+<div id="page2" class="page page2">
+
+  <h2 class="welcome">SELAMAT DATANG DI</h2>
+  <h1 class="brand">PRATHRMA</h1>
+
+  <p>Selamat Anda berhasil klaim THR</p>
+
+  <div class="box-success">
+    ✔
+    <span style="font-size:12px;">SUKSES</span>
+  </div>
+
+  <h2 class="amount">Rp. 50.000</h2>
+
+  <p>
+    THR berupa saldo ShopeePay<br>
+    Cek saldomu sekarang!
+  </p>
+
+  <button class="btn-enjoy">SELAMAT MENIKMATI</button>
+
+</div>
+
+<script>
+function goToPage2() {
+  document.getElementById("page1").classList.remove("active");
+  document.getElementById("page2").classList.add("active");
+}
+</script>
+
+</body>
+</html>
